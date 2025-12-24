@@ -1,0 +1,156 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+}
+
+.world {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.river {
+    flex: 1;
+    background-color: #a8d8ea;
+}
+
+.grass {
+    flex: 4;
+    background-color: #b8e6b8;
+}
+
+.hospital {
+    flex: 1;
+    background-color: #ffd6e0;
+}
+
+.config-title {
+  font-size: 1.5em;
+  margin-bottom: 1em;
+  text-align: center;
+}
+
+.config-row {
+  margin: 0.5em 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  pointer-events: auto;
+  user-select: auto;
+}
+
+.start-button {
+  margin-top: 1em;
+  padding: 0.5em 1em;
+  cursor: pointer;
+}
+
+.hud {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 20px;
+  z-index: 1000;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hud-content {
+  background-color: #0000007a;
+  color: #ffffffbf;
+  padding: 15px 25px;
+  border-radius: 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 1em;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  box-shadow: 0 4px 6px #0000004d;
+  border: 1px solid #ffffff33;
+  text-align: center;
+}
+
+.hud-content > div:first-child {
+  border-bottom: 1px solid #ffffff4d;
+  margin-bottom: 10px;
+  padding-bottom: 10px;
+}
+
+.hud-content > div:not(:first-child) {
+  font-size: 0.8em;
+  line-height: 1.6;
+}
+
+.creets-container {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 100;
+  overflow: hidden;
+  user-select: none;
+}
+
+.creet {
+  position: absolute;
+  font-size: 40px;
+  cursor: pointer;
+  line-height: 1;
+  opacity: 0;
+  animation: creetFadeIn 0.2s ease-out forwards;
+}
+
+@keyframes creetFadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.creet:active {
+  cursor: grabbing;
+}
+
+.creet:hover {
+  text-shadow:
+  0 0 1px red, 
+  -1px -1px 1px red, 
+  -1px 1px 1px red, 
+  1px 1px 1px red, 
+  1px -1px 1px red;
+}
+
+.creet.grabbed {
+  cursor: grabbing;
+  transform: scale(1.15) translateY(-8px);
+}
+
+.sick {
+  filter: grayscale(70%) drop-shadow(0 0 0.35rem #6b6b6b);
+}
+
+.berserk {
+  opacity: unset;
+  animation: berserk-pulse 0.85s infinite ease-in-out;
+  filter: invert(80%) drop-shadow(0 0 0.35rem purple);
+}
+
+.mean {
+  filter: hue-rotate(280deg) contrast(120%) drop-shadow(0 0 0.35rem #f8768d);
+  font-size: 34px;
+}
+
+@keyframes berserk-pulse {
+  0% {
+    filter: invert(80%) drop-shadow(0 0 0.25rem purple);
+    transform: scale(1.0);
+  }
+  50% {
+    filter: invert(80%) drop-shadow(0 0 0.65rem purple);
+    transform: scale(1.08);
+  }
+  100% {
+    filter: invert(80%) drop-shadow(0 0 0.25rem purple);
+    transform: scale(1.0);
+  }
+}
